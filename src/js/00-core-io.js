@@ -226,12 +226,19 @@ async function detectModels(){
   if (t.ok && t.data && Array.isArray(t.data.models)){
     S.provider = "Ollama";
     S.nativeApi = "/api/tags";
+    /* /api/tags lists every pulled model but not which are actually loaded
+       into memory; /api/ps reports that separately, so cross-reference it
+       rather than leaving every row "unknown". */
+    const ps = await jgetAbs(apiRoot() + "/api/ps");
+    const loaded = new Set(ps.ok && ps.data && Array.isArray(ps.data.models)
+      ? ps.data.models.map(m => m.name || m.model) : []);
     S.models = t.data.models.map(m => {
       const fam = ((m.details && m.details.families) || []).join(",").toLowerCase();
       const type = /clip|mllama|vision/.test(fam) ? "vlm"
                  : /bert|embed/.test(fam) ? "embeddings"
                  : guessType(m.name || m.model || "");
-      return { id: m.name || m.model, type, state:"unknown",
+      const id = m.name || m.model;
+      return { id, type, state: loaded.has(id) ? "loaded" : "not-loaded",
                arch: (m.details && m.details.family) || undefined };
     });
     return { ok:true };

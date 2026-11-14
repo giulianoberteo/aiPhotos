@@ -14,6 +14,7 @@ $("#btnTest").onclick = async () => {
   const r = await detectModels();
   if (!r.ok){
     S.connected = false; setConn("off","Not connected");
+    $("#connHeading").textContent = "Server connection";
     const netErr = /Failed to fetch|NetworkError|load failed/i.test(r.error || "");
     checks.push({ status:"err", title:"Server reachable at " + S.baseUrl, detail:r.error });
     checks.push({ status:"err", title:"What to switch on", detail: netErr
@@ -28,6 +29,7 @@ $("#btnTest").onclick = async () => {
     btn.disabled = false; btn.textContent = "Test connection"; return;
   }
   S.connected = true; setConn("on","Connected");
+  $("#connHeading").textContent = (S.provider || "Server") + " connection";
   checks.push({ status:"ok", title:"Server reachable",
     detail:(S.provider ? S.provider + " at " : "") + S.baseUrl });
   checks.push({ status:"ok", title:"CORS allows this page",

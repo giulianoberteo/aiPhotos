@@ -248,14 +248,15 @@ __CSS__
 
   <section id="tab-settings">
     <div class="card">
-      <h2>LM Studio connection</h2>
+      <h2 id="connHeading">Server connection</h2>
       <div class="row">
         <div style="flex:2 1 300px"><label for="baseUrl">Server URL</label>
           <input type="text" id="baseUrl" value="http://localhost:1234" spellcheck="false"></div>
         <button class="btn" id="btnTest">Test connection</button>
         <button class="btn sec" id="btnThink">Probe thinking-off</button>
       </div>
-      <div class="hint">Needs LM Studio's <b>Enable CORS</b>, or <code>lms server start --cors</code>.</div>
+      <div class="hint">LM Studio needs <b>Enable CORS</b> (or <code>lms server start --cors</code>);
+        Ollama needs <code>OLLAMA_ORIGINS='*'</code>.</div>
       <div id="diag"></div>
     </div>
 

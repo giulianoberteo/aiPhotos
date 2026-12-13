@@ -242,7 +242,7 @@ async function preflightScan(){
     return "The selected scan model '" + S.roles.scan + "' is not loaded in "
          + serverName() + ". Available: " + ids.slice(0,6).join(", ")
          + ". Press Test connection in Settings.";
-  const entry = (m.data.data || []).find(x => x.id === S.roles.scan);
+  const entry = S.models.find(x => x.id === S.roles.scan);
   if (entry && entry.type === "embeddings")
     return "'" + S.roles.scan + "' is an embedding model and cannot read images. "
          + "Pick a vision model under Model roles.";

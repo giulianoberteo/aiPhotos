@@ -829,7 +829,7 @@ body:has(#tab-library:not([hidden])) main{max-width:none;padding-left:6px;paddin
 /* ==================== 00-core.js ==================== */
 "use strict";
 /* Keep in step with the newest heading in ChangeLog.md. */
-const APP_VERSION = "0.6.23";
+const APP_VERSION = "0.6.24";
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const n = document.createElement(tag);
@@ -4739,7 +4739,7 @@ async function preflightScan(){
     return "The selected scan model '" + S.roles.scan + "' is not loaded in "
          + serverName() + ". Available: " + ids.slice(0,6).join(", ")
          + ". Press Test connection in Settings.";
-  const entry = (m.data.data || []).find(x => x.id === S.roles.scan);
+  const entry = S.models.find(x => x.id === S.roles.scan);
   if (entry && entry.type === "embeddings")
     return "'" + S.roles.scan + "' is an embedding model and cannot read images. "
          + "Pick a vision model under Model roles.";
